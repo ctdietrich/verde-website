@@ -15,7 +15,6 @@ assert.deepEqual(new Set(localGuides.map(g=>g.city)),new Set(cities),'Every appr
 for(const city of cities)for(const service of services)assert(routes.some(r=>r.path===`/${slug(city)}/${slug(service)}/`),`Missing ${service} in ${city}`);
 const stylesText=await readFile('dist/styles.css','utf8');
 assert(stylesText.includes('grid-template-columns:minmax(0,.8fr) minmax(540px,1.2fr)'), 'Contact desktop layout must remain two-column');
-assert(stylesText.includes('height:460px') && stylesText.includes('max-height:460px'), 'Homepage project image must remain balanced above the desktop fold');
 assert(stylesText.includes('.header nav{font-size:16px'), 'Desktop navigation must remain clearly readable');
 assert(stylesText.includes('.footer{font-size:16px'), 'Footer typography must remain clearly readable');
 assert(stylesText.includes('.button{font-size:16px'), 'Major CTA text must remain readable');
@@ -36,12 +35,14 @@ for(const {path} of routes){
   assert.match(html, /class="call-bar"[\s\S]*?href="tel:\+17373009848"/, `${path}: missing top click-to-call link`);
   assert(!html.includes('Design preview · Website in development'), `${path}: development preview banner must not appear in production pages`);
   if(path==='/') {
-    assert.match(html,/Landscape &amp; hardscape <br>construction for Central Texas <br>properties\./,'Homepage headline must preserve word spacing when line breaks are hidden on mobile');
-    assert.match(html,/class="hero home-hero"/,'Homepage must use the fold-safe scoped hero layout');
+    assert.match(html,/Landscape &amp; hardscape construction for Central Texas properties\./);
+    assert.match(html,/class="hero home-hero"[^>]*>[\s\S]*?data-photo-id="46"/,'Homepage must lead with the Annie Street photograph');
     assert.match(html,/high-end residential and commercial landscapes/,'Homepage hero must describe Verde’s actual market and project scope');
-    assert.match(html,/class="hero-phone" href="tel:\+17373009848"/,'Homepage needs a direct call action');
-    assert.match(html,/data-photo-id="9"/,'Homepage hero must use a real Providence Estates project photo');
-    assert.match(html,/Providence Estates Townhomes · San Antonio, Texas/,'Project photo must be captioned accurately');
+    assert.match(html,/Annie Street Residence · Austin, Texas/,'Homepage hero photo must be captioned accurately');
+    const selected=html.match(/<section class="section home-selected"[\s\S]*?<\/section>/)?.[0];
+    assert(selected,'Homepage Selected Work must render');
+    assert.deepEqual([...selected.matchAll(/href="\/case-studies\/([^/"]+)\/"/g)].map(match=>match[1]),
+      ['annie-street-residence','bare-ranch','providence-estates']);
     assert.match(html,/href="\/contact\/"/,'Homepage needs a direct inquiry path');
   }
   if(path==='/contact/') {

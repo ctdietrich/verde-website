@@ -19,7 +19,7 @@ export const contactPage = `<section class="wrap contact-section">
   <label>Property address *<input id="property-address" name="Property address" autocomplete="street-address" aria-describedby="property-address-help" required maxlength="240" placeholder="Start typing the property address"><span id="property-address-help" class="field-help">Start typing and select the matching Google address, or enter the full property address manually.</span></label>
   <label>A little about your project *<textarea name="Project details" rows="4" required maxlength="5000" placeholder="Tell us what you’d like to build, improve, or solve on the property."></textarea></label>
   <p class="form-note">By submitting, you’re asking Verde to contact you about your inquiry. FormSubmit processes the form to deliver your message to our team.</p>
-  <button class="button" type="submit">Let’s discuss your project <span aria-hidden="true">↗</span></button>
+  <button class="button" type="submit">Let’s discuss your project <span aria-hidden="true">›</span></button>
   </form></div>
 </div>
 </section>`;
