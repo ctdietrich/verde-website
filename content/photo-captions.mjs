@@ -25,5 +25,13 @@ export const projectPhotoCaptions = {
   "40": "During construction: steel-edged planting beds along the ranch building.",
   "41": "During construction: gathering-area seating and covered structure.",
   "42": "During construction: trail surface work at Bare Ranch.",
-  "43": "During construction: installing the Go One More ranch entrance."
+  "43": "During construction: installing the Go One More ranch entrance.",
+  46:'Open lawn and illuminated pool between the covered outdoor spaces.',
+  48:'Poolside lawn and lounge seating beside the covered patio.',
+  49:'Raised metal-edged planting bed and gravel path along the fence.',
+  50:'Low planting and lighting where the side path meets the lawn.',
+  51:'Poolside planting and warm accent lighting along the fence.',
+  52:'Gravel courtyard framed by planting beds beside the covered patio.',
+  53:'Gravel side yard and a raised planter with illuminated accent plants.',
+  54:'Covered seating area beside a curved planted bed and gravel courtyard.'
 };
