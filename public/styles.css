@@ -437,7 +437,7 @@ h1,h2,h3{overflow-wrap:break-word;text-wrap:balance}
   font-size: 13px;
 }
 .home-selected {padding-top: 55px}
-.home-selected .grid {grid-template-columns: minmax(0,1.25fr) repeat(2,minmax(0,1fr))}
+.home-selected .grid {grid-template-columns: repeat(3,minmax(0,1fr))}
 .home-selected .card img {aspect-ratio: 1.57}
 @media (max-width:760px) {
   .home-hero {min-height: 540px; align-items: end}
