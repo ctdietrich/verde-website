@@ -9,7 +9,7 @@ export const serviceDetails = [
     commercial: 'For townhome communities and commercial properties, the planting plan is only part of the work. Resident access, pedestrian routes, deliveries, and construction sequencing belong in the conversation from the start.',
     planning: 'Send site plans, current photographs, and any planting or materials selections. Identify existing trees to retain and areas where drainage or irrigation needs attention before new landscaping goes in.',
     faqs: [['Can you work from an existing landscape plan?', 'Yes. Our Providence Estates Townhomes project followed an architectural planting and materials plan. Share your documents so we can review the construction scope.'], ['Can an existing property be refreshed in phases?', 'We can discuss a phased scope. The sequence should account for access, irrigation, drainage, and the work that would otherwise disturb finished areas.']],
-    related: ['Sod Installation', 'Sprinkler System Installation', 'Masonry'], project: 'providence-estates'
+    related: ['Sod Installation', 'Sprinkler System Installation', 'Masonry'], projects: ['annie-street-residence', 'providence-estates']
   },
   {
     name: 'French Drain', headline: 'Address the water. Protect the landscape.',
@@ -64,7 +64,7 @@ export const serviceDetails = [
     commercial: 'Shared walkways, parking areas, and occupied buildings affect access and scheduling. Identify high-use areas and site operating hours when requesting work.',
     planning: 'Describe the goal rather than prescribing a percentage of canopy to remove. Tree condition, species, access, and the timing of other work all matter when defining a trimming scope.',
     faqs: [['Is cleanup included with tree trimming?', 'Tree trimming includes removal and disposal of the trimming debris. Any special access or disposal conditions should be identified in the proposal.'], ['Can trimming be coordinated with a larger project?', 'Yes. The Bare Ranch scope included tree trimming and clearing alongside trails and outdoor gathering areas.']],
-    related: ['Tree Services', 'Land Clearing', 'Landscaping'], project: 'bare-ranch'
+    related: ['Tree Services', 'Land Clearing', 'Landscaping'], projects: ['bare-ranch']
   },
   {
     name: 'Sprinkler System Repair', headline: 'Get water back where it belongs.',
@@ -75,7 +75,7 @@ export const serviceDetails = [
     commercial: 'Provide controller access details, available irrigation plans, and any known recurring faults. Site access and operating hours help coordinate inspection without unnecessary disruption.',
     planning: 'Before the visit, gather the controller model and photographs of visible damage or wet areas. A repair and a redesign are different scopes; changes to the landscape may call for coverage adjustments as well as replacement parts.',
     faqs: [['Can you review irrigation during a landscape refresh?', 'Yes. Irrigation checks and repairs formed part of the Providence Estates Townhomes revitalization, alongside new planting and landscape materials.'], ['Can spray irrigation be changed to drip?', 'We can discuss whether a conversion fits the planting and existing system. The Spence Lane Residence project included spray-to-drip conversion around landscape beds.']],
-    related: ['Sprinkler System Installation', 'Sod Installation', 'Landscaping'], project: 'providence-estates'
+    related: ['Sprinkler System Installation', 'Sod Installation', 'Landscaping'], projects: ['providence-estates']
   },
   {
     name: 'Artificial Turf', headline: 'A purposeful surface for outdoor life.',
@@ -97,7 +97,7 @@ export const serviceDetails = [
     commercial: 'For managed properties, material consistency and construction sequencing matter alongside appearance. Share plans and the routes that must remain accessible during the work.',
     planning: 'Material selection is only one part of a masonry scope. Sub-base preparation, edges, transitions, and the intended use help define the installation. Structural elements require the appropriate project documentation.',
     faqs: [['Do you have an example of completed stonework?', 'The N 7th Street Residence project included mortar-set flagstone, a prepared concrete sub-base, and defined transitions to gravel and planting areas.'], ['Can stonework be coordinated with landscaping?', 'Yes. Discuss paths, paving, edging, irrigation, and planting together to avoid disturbing completed work later in the project.']],
-    related: ['Landscaping', 'French Drain', 'Composite Decking'], project: 'bill-skeen-residence'
+    related: ['Landscaping', 'French Drain', 'Composite Decking'], projects: ['bill-skeen-residence']
   },
   {
     name: 'Tree Services', headline: 'Plan around the landscape’s largest assets.',
@@ -108,7 +108,7 @@ export const serviceDetails = [
     commercial: 'For communities and larger properties, tree work needs coordination with pedestrian areas, parking, landscape plans, and construction activity. Share an inventory or site plan if one is available.',
     planning: 'Tell us whether your inquiry concerns existing trees, new planting, or preparation for construction. If you have an arborist report or tree-protection requirements, include them with the project documents.',
     faqs: [['How is this different from tree trimming?', 'Tree trimming addresses branches on existing trees. This broader service discussion can also include new tree planting and coordination with landscape construction or site preparation.'], ['Can you incorporate specimen trees into a landscape?', 'Yes. The Spence Lane Residence scope included specimen trees and layered planting, coordinated with irrigation and bed preparation.']],
-    related: ['Tree Trimming', 'Land Clearing', 'Landscaping'], project: 'spence-lane-liberty-hill'
+    related: ['Tree Trimming', 'Land Clearing', 'Landscaping'], projects: ['spence-lane-liberty-hill']
   },
   {
     name: 'Sod Installation', headline: 'A fresh lawn starts below the surface.',
@@ -141,6 +141,6 @@ export const serviceDetails = [
     commercial: 'For ranches and larger properties, access, staging, and the sequence of subsequent work need to be clear. Site plans and marked boundaries help define a manageable construction scope.',
     planning: 'Confirm property boundaries and clearing limits before work. Identify utilities, retained vegetation, and any site restrictions in the project documents. Clearing, grading, and drainage work should each be explicitly scoped.',
     faqs: [['Does clearing automatically include grading?', 'No. Clearing and grading are separate activities. Tell us the intended use so any additional preparation can be identified in the proposal.'], ['Can clearing be part of a trail or ranch project?', 'Yes. The Bare Ranch project combined clearing and tree trimming with trail work, access improvements, and gathering spaces.']],
-    related: ['Tree Services', 'Tree Trimming', 'Landscaping'], project: 'bare-ranch'
+    related: ['Tree Services', 'Tree Trimming', 'Landscaping'], projects: ['bare-ranch']
   }
 ];
