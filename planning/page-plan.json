@@ -24,6 +24,18 @@
     "status": "review-draft"
   },
   {
+    "path": "/blog/",
+    "status": "review-draft"
+  },
+  {
+    "path": "/blog/plan-poolside-landscaping/",
+    "status": "review-draft"
+  },
+  {
+    "path": "/blog/commercial-landscape-renovation-checklist/",
+    "status": "review-draft"
+  },
+  {
     "path": "/case-studies/bare-ranch/",
     "status": "review-draft"
   },

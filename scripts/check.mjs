@@ -1,3 +1,4 @@
+import {blogPosts} from '../content/blog.mjs';
 import {readFile,stat} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {localGuides} from '../content/local-services.mjs';
@@ -8,9 +9,9 @@ for(const p of projects){
 }
 const config=JSON.parse(await readFile('dist/build-config.json'));
 const plan=JSON.parse(await readFile('planning/page-plan.json'));
-assert.equal(plan.length,180); assert.equal(new Set(plan.map(p=>p.path)).size,180);
+assert.equal(plan.length,181+blogPosts.length); assert.equal(new Set(plan.map(p=>p.path)).size,181+blogPosts.length);
 const routes=JSON.parse(await readFile('dist/routes.json'));
-assert.equal(routes.length,180,'All approved pages must be built');
+assert.equal(routes.length,181+blogPosts.length,'All approved pages must be built');
 assert.deepEqual(new Set(localGuides.map(g=>g.city)),new Set(cities),'Every approved city needs its own guide');
 for(const city of cities)for(const service of services)assert(routes.some(r=>r.path===`/${slug(city)}/${slug(service)}/`),`Missing ${service} in ${city}`);
 const stylesText=await readFile('dist/styles.css','utf8');
