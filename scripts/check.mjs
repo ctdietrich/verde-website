@@ -25,6 +25,20 @@ const buildInfo=JSON.parse(await readFile('dist/build-info.json'));
 assert.equal(buildInfo.pageCount,routes.length);
 assert.equal(new Set(routes.map(r=>r.path)).size,routes.length);
 const imagePaths=new Set(), titles=new Set(), descriptions=new Set(), paragraphs=new Set();
+const robots=await readFile('dist/robots.txt','utf8');
+if (config.production) {
+  assert.match(robots,/User-agent: \*\nAllow: \/\nSitemap: https:\/\/www\.verdelandscapes\.com\/sitemap\.xml/);
+  const guide=await readFile('dist/llms.txt','utf8');
+  for(const [,path] of guide.matchAll(/\(https:\/\/www\.verdelandscapes\.com(\/[^)]+)\)/g)) {
+    assert(routes.some(route=>route.path===path), `Reader index has a broken route: ${path}`);
+  }
+  assert.match(guide,/\/about\//);
+  assert.match(guide,/\/contact\//);
+} else {
+  assert.match(robots,/Disallow: \//);
+  await assert.rejects(stat('dist/llms.txt'),{code:'ENOENT'});
+}
+
 for(const guide of localGuides) for(const service of services){
   const note=guide.notes[service]; assert(note,`${guide.city}: missing ${service}`);
   assert(guide.sources[note[3]],`${guide.city}: missing source`);
@@ -66,7 +80,21 @@ for(const {path} of routes){
     for(const id of ['42','43']) assert(html.includes(`data-photo-id="${id}"`), `Bare Ranch missing approved gallery photo ${id}`);
     assert(!html.includes('data-photo-id="23"'),'Old Bare Ranch trail photo must be replaced');
   }
+  const post=blogPosts.find(post=>path===`/blog/${post.slug}/`);
+  if(post) {
+    assert.match(html,/<a href="\/about\/">By Verde Landscape Services<\/a>/);
+    assert.match(html,/<\/h1><p>[^<]+<\/p><h2>Key takeaways<\/h2><ul>/);
+    const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph'];
+    const article=graph.find(node=>node['@type']==='BlogPosting');
+    assert.equal(article.datePublished,post.date);
+    assert.equal(article.dateModified,post.updated);
+    if(post.updated) assert(html.includes(`Updated <time datetime="${post.updated}">`));
+    assert(graph.some(node=>node['@id']===article.author['@id']));
+    assert(graph.some(node=>node['@id']===article.mainEntityOfPage['@id']));
+  }
   if(path==='/about/') {
+    assert.match(html,/<dl class="company-facts">/);
+    assert.match(html,/id="verde-facts"/);
     assert.match(html,/class="about-hero-photo"/,'About page must include the approved top-right hero photo');
     assert.match(html,/class="about-hero-photo"[\s\S]*?data-photo-id="45"/,'About hero must use the approved Verde team photo');
     assert.match(html,/class="about-team-photo"/,'About page must include a team photo beside Who we are');
