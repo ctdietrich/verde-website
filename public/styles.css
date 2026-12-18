@@ -450,3 +450,9 @@ h1,h2,h3{overflow-wrap:break-word;text-wrap:balance}
   .home-selected {padding-top: 30px}
   .home-selected .grid {grid-template-columns: minmax(0,1fr)}
 }
+
+/* Structured facts on About use the existing palette and type. */
+.company-facts{margin:0;max-width:76ch}
+.company-facts>div{display:grid;grid-template-columns:minmax(10rem,1fr) minmax(0,3fr);gap:16px;padding:15px 0;border-bottom:1px solid var(--rule)}
+.company-facts dt{font-weight:700}.company-facts dd{margin:0}
+@media(max-width:560px){.company-facts>div{grid-template-columns:1fr;gap:3px}}

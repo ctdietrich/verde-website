@@ -9,7 +9,7 @@ const attribute = value => String(value).replaceAll('&','&amp;').replaceAll('"',
 export function metadata(path, title, description, article) {
   const url = siteOrigin + path;
   const organization = {'@type':'Organization','@id':siteOrigin+'/#organization',name:'Verde Landscape Services',url:siteOrigin,telephone:'+1-737-300-9848',email:'hello@verdelandscapes.com',contactPoint:{'@type':'ContactPoint',telephone:'+1-737-300-9848',contactType:'customer service',areaServed:'US-TX',availableLanguage:'English'},areaServed:cities.map(name=>({'@type':'City',name:name+', Texas'}))};
-  const webpage = {'@type':'WebPage','@id':url+'#webpage',url,name:title,description,isPartOf:{'@id':siteOrigin+'/#website'},about:{'@id':organization['@id']}};
+  const webpage = {'@type':path==='/about/'?'AboutPage':path==='/contact/'?'ContactPage':'WebPage','@id':url+'#webpage',url,name:title,description,isPartOf:{'@id':siteOrigin+'/#website'},about:{'@id':organization['@id']}};
   const graph = [organization,{'@type':'WebSite','@id':siteOrigin+'/#website',url:siteOrigin,name:'Verde Landscape Services',publisher:{'@id':organization['@id']}},webpage];
   const [section, detail] = path.split('/').filter(Boolean);
   const city = cities.find(name=>slug(name)===section);
@@ -39,6 +39,7 @@ export function metadata(path, title, description, article) {
     graph.push({
       '@type':'BlogPosting','@id':id,headline:title,description,url,
       image:siteOrigin+article.image,datePublished:article.date,
+      ...(article.updated ? {dateModified:article.updated} : {}),
       author:{'@id':organization['@id']},publisher:{'@id':organization['@id']},
       mainEntityOfPage:{'@id':webpage['@id']}
     });
@@ -54,8 +55,10 @@ export function metadata(path, title, description, article) {
       }))
     });
   }
+  const socialImage=article?.image || '/assets/project-5-1600.webp';
+  const socialImageAlt=article?.imageAlt || 'Landscape construction by Verde Landscape Services in Central Texas';
   const data=JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c');
-  return `<meta name="robots" content="${production?'index,follow':'noindex,nofollow'}">${production?`<link rel="canonical" href="${attribute(url)}">`:''}<meta property="og:type" content="${article?'article':'website'}"><meta property="og:site_name" content="Verde Landscape Services"><meta property="og:locale" content="en_US"><meta property="og:title" content="${attribute(title)}"><meta property="og:description" content="${attribute(description)}">${production?`<meta property="og:url" content="${attribute(url)}"><meta property="og:image" content="${siteOrigin}/assets/project-5-1600.webp"><meta property="og:image:alt" content="Landscape construction by Verde Landscape Services in Central Texas"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${attribute(title)}"><meta name="twitter:description" content="${attribute(description)}"><meta name="twitter:image" content="${siteOrigin}/assets/project-5-1600.webp">`:''}<script type="application/ld+json">${data}</script>`;
+  return `<meta name="robots" content="${production?'index,follow':'noindex,nofollow'}">${production?`<link rel="canonical" href="${attribute(url)}">`:''}<meta property="og:type" content="${article?'article':'website'}"><meta property="og:site_name" content="Verde Landscape Services"><meta property="og:locale" content="en_US"><meta property="og:title" content="${attribute(title)}"><meta property="og:description" content="${attribute(description)}">${production?`<meta property="og:url" content="${attribute(url)}"><meta property="og:image" content="${siteOrigin}${attribute(socialImage)}"><meta property="og:image:alt" content="${attribute(socialImageAlt)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${attribute(title)}"><meta name="twitter:description" content="${attribute(description)}"><meta name="twitter:image" content="${siteOrigin}${attribute(socialImage)}">`:''}<script type="application/ld+json">${data}</script>`;
 }
 
 export function sitemap(pages) {
