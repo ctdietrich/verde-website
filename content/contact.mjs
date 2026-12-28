@@ -11,7 +11,7 @@ export const contactPage = `<section class="wrap contact-section">
     </aside>
   </div>
 
-  <div class="inquiry-panel"><h2>Start with a quick introduction.</h2><p class="form-intro">Just a bit of information. We’ll take it from there.</p>
+  <div class="inquiry-panel"><h2>Start with a quick introduction.</h2><p class="form-intro">The online form is experiencing delivery delays. For the fastest response, <a href="mailto:hello&#64;verdelandscapes&#46;com?subject=Verde%20project%20inquiry">email your project details</a> or <a href="tel:+17373009848">call 737-300-9848</a>.</p>
   <form action="https://formsubmit.co/hello&#64;verdelandscapes&#46;com" method="POST" class="inquiry-form">
   <input type="hidden" name="_subject" value="New Verde website project inquiry"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
   <label>Your name *<input name="Name" autocomplete="name" required maxlength="120" placeholder="First and last name"></label>
