@@ -1,3 +1,5 @@
+import {planningGuides} from './planning-guides.mjs';
+
 export const blogPosts = [
   {
     slug: 'plan-poolside-landscaping',
@@ -50,5 +52,6 @@ export const blogPosts = [
       ['When should a bid include a drain or surface inlet?', 'A French drain may fit a persistently wet area where the problem is subsurface water and there is a viable outlet. For concentrated surface runoff, such as water gathering at a hardscape low point, ask whether a surface inlet and solid outlet pipe better match the problem. Confirm access for clearing debris and what will be restored after excavation.'],
       ['What should a drainage quote spell out?', 'Ask bidders to identify the water source, collection point, pipe route if any, discharge point, and restoration limits. If wet areas may also be fed by irrigation, check how the system is watering before committing to excavation. At Spence Lane Residence in Liberty Hill, drainage improvements and irrigation updates were both part of the phased landscape work.']
     ]
-  }
+  },
+  ...planningGuides
 ];
