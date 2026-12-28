@@ -63,18 +63,10 @@ for(const {path} of routes){
   if(path==='/contact/') {
     assert(!html.includes('Good work starts'));
     assert.match(html,/class="contact-phone" href="tel:\+17373009848"/);
-    const form=html.match(/<form\b[\s\S]*?<\/form>/)?.[0];
-    assert(form,'Contact form must render');
-    assert.equal((form.match(/\srequired(?=\s|>)/g)||[]).length,5,'Exactly five lead fields should be required');
-    for(const field of ['Name','email','Phone','Property address','Project details']) assert(form.includes('name="'+field+'"'), 'Missing contact field: '+field);
-    assert.match(form,/id="property-address"[\s\S]*?name="Property address"[\s\S]*?required/,'Property address must be required and autocomplete-ready');
-    assert.match(form,/name="Project details"[\s\S]*?required/,'Project details must be required');
-    assert(!form.includes('name="Project type"'),'Project type selection should not appear');
-    assert(!form.includes('name="Project location"'),'Project city or area should not appear');
-    assert(html.includes('Just a bit of information. We’ll take it from there.'),'Lead-form intro must use the approved wording');
-    assert.match(html,/class="contact-layout"[\s\S]*?class="contact-left"[\s\S]*?class="inquiry-panel"/,'Contact page must keep information on the left and form on the right');
+    assert.match(html,/href="mailto:hello&#64;verdelandscapes&#46;com\?subject=Verde%20project%20inquiry&amp;body=/,'Contact page must open a project inquiry email');
+    assert(!/<form\b/i.test(html),'Contact page must use a direct email link');
+    assert.match(html,/class="contact-layout"[\s\S]*?class="contact-left"[\s\S]*?class="inquiry-panel"/,'Contact page must keep information on the left and the email button on the right');
     assert(html.indexOf('class="contact-phone"') < html.indexOf('class="contact-intro-copy"'),'Phone must precede intro copy so phone and email stay above the fold');
-    assert(form.includes('https://formsubmit.co/hello&#64;verdelandscapes&#46;com'),'FormSubmit delivery must remain intact');
   }
   if(path==='/case-studies/bare-ranch/') {
     for(const id of ['42','43']) assert(html.includes(`data-photo-id="${id}"`), `Bare Ranch missing approved gallery photo ${id}`);
