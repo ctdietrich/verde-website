@@ -63,7 +63,7 @@ for(const {path} of routes){
   if(path==='/contact/') {
     assert(!html.includes('Good work starts'));
     assert.match(html,/class="contact-phone" href="tel:\+17373009848"/);
-    assert.match(html,/href="mailto:hello&#64;verdelandscapes&#46;com\?subject=Verde%20Landscape%20project%20inquiry&amp;body=/,'Contact page must open a project inquiry email');
+    assert.match(html,/href="mailto:hello&#64;verdelandscapes&#46;com\?subject=Verde%20Landscape%20new%20project%20inquiry&amp;body=/,'Contact page must open a project inquiry email');
     assert(!/<form\b/i.test(html),'Contact page must use a direct email link');
     assert.match(html,/class="contact-layout"[\s\S]*?class="contact-left"[\s\S]*?class="inquiry-panel"/,'Contact page must keep information on the left and the email button on the right');
     assert(html.indexOf('class="contact-phone"') < html.indexOf('class="contact-intro-copy"'),'Phone must precede intro copy so phone and email stay above the fold');
